@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat or dog?</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Cat or dog?</h1>
+    <p>Upload a photo and the model will decide which one it shows.</p>
+
+    <form id="form" data-max-mb="{{ max_mb }}">
+      <label for="image">Photo (JPEG, PNG or WebP, up to {{ max_mb }} MB)</label>
+      <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+      <img id="preview" alt="Your chosen photo" hidden>
+      <button id="submit">Check photo</button>
+    </form>
+
+    <p id="result" role="status"></p>
+    <p class="note">The model only knows cats and dogs, so it will pick one for any photo. Photos are not kept.</p>
+  </main>
+</body>
+</html>
